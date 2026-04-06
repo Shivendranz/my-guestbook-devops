@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS guestbook_db;
+USE guestbook_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);

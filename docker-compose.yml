@@ -1,0 +1,53 @@
+services:
+  db:
+    image: mysql:8
+    container_name: mydocker-db-1
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    networks:
+      - mynetwork
+    volumes:
+      # Named volume ki jagah Folder (Bind Mount) use kar rahe hain safety ke liye
+      - ./mysql_data:/var/lib/mysql 
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  web:
+    build: .
+    container_name: mydocker-web-1
+    volumes:
+      - ./html:/var/www/html
+    networks:
+      - mynetwork
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:alpine
+    container_name: mydocker-nginx-1
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/var/www/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - mynetwork
+    depends_on:
+      web:
+        condition: service_started
+
+networks:
+  mynetwork:
+    driver: bridge
+
+# Note: Folder use karne par neeche 'volumes:' section ki ab zaroorat nahi hai.

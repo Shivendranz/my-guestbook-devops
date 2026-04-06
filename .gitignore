@@ -1,0 +1,13 @@
+# Passwords aur Secrets (Sabse zaroori!)
+.env
+
+# Database ka local data (Ise GitHub par nahi bhejte)
+mysql_data/
+
+# Docker ke temporary logs aur files
+*.log
+.docker/
+
+# OS ki faltu files
+.DS_Store
+Thumbs.db
