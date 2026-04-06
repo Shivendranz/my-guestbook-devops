@@ -2,24 +2,24 @@ name: Build and Push to Docker Hub
 
 on:
   push:
-    branches: [ "main" ] # Jab bhi main branch par push hoga
+    branches: [ "main" ]  # Trigger when code is pushed to the main branch
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3  # Checkout repository code
 
       - name: Login to Docker Hub
-        uses: docker/login-action@v2
+        uses: docker/login-action@v2  # Login to Docker Hub
         with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
+          username: ${{ secrets.DOCKER_USERNAME }}  # Docker Hub username from GitHub secrets
+          password: ${{ secrets.DOCKER_PASSWORD }}  # Docker Hub password (personal access token) from GitHub secrets
 
       - name: Build and Push PHP Image
-        uses: docker/build-push-action@v4
+        uses: docker/build-push-action@v4  # Build and push Docker image
         with:
-          context: .
-          push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/my-php-app:latest
+          context: .  # Current directory
+          push: true  # Push the image to Docker Hub
+          tags: ${{ secrets.DOCKER_USERNAME }}/my-php-app:latest  # Docker image tag with your username
